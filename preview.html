@@ -208,6 +208,34 @@ body{background:#fffdf9;color:var(--ink)}
  .hero-photo-frame{transform:none}
 }
 
+
+/* Package layout: editorial horizontal cards with photo on the left and refined large copy on the right */
+.packages{display:flex;flex-direction:column;gap:18px}
+.package{display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);min-height:310px;border:1px solid #ded3c5;background:#fffdf9}
+.package-media{height:auto;min-height:310px;order:0}
+.package-photo{height:100%;min-height:310px;object-fit:cover;object-position:center}
+.package-badge{top:0;right:0;bottom:auto;background:#30251e;color:#fff;padding:9px 14px}
+.package-content{padding:30px 38px;justify-content:center}
+.package-title-row h3{font-family:'Noto Naskh Arabic','IBM Plex Sans Arabic',serif;font-size:clamp(25px,3vw,36px);line-height:1.45;font-weight:600;letter-spacing:-.4px}
+.package-desc{font-size:13px;line-height:2.1;margin:10px 0 18px;color:#6f6257}
+.price-row{padding:14px 0}
+.price{font-size:38px;font-weight:600}
+.package ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;font-size:12px;margin:15px 0 22px}
+.package .btn{align-self:flex-start;width:auto;min-width:190px;padding:13px 22px}
+.package.featured{border-color:#b59a7a;box-shadow:none}
+.package.featured .package-badge{background:#49382c}
+@media(max-width:700px){
+ .packages{gap:16px}
+ .package{grid-template-columns:1fr;min-height:0}
+ .package-media{height:235px;min-height:235px}
+ .package-photo{height:235px;min-height:235px}
+ .package-content{padding:22px 21px 24px}
+ .package-title-row h3{font-size:29px}
+ .package-desc{font-size:12px}
+ .package ul{grid-template-columns:1fr}
+ .package .btn{width:100%}
+}
+
 </style>
 </head>
 <body>
