@@ -236,6 +236,48 @@ body{background:#fffdf9;color:var(--ink)}
  .package .btn{width:100%}
 }
 
+
+/* FINAL package composition: vertical portrait photo on the left, elegant copy aligned to the top on the right */
+#packages .packages{display:flex;flex-direction:column;gap:22px}
+#packages .package{
+ display:grid !important;
+ grid-template-columns:minmax(220px, .72fr) minmax(0,1.28fr) !important;
+ grid-template-areas:"photo copy";
+ align-items:stretch;
+ min-height:390px;
+ border:1px solid #d8c8b4;
+ border-radius:0;
+ background:#fffdf9;
+ box-shadow:none;
+ overflow:hidden
+}
+#packages .package-media{grid-area:photo;height:100% !important;min-height:390px !important;position:relative}
+#packages .package-photo{display:block;width:100%;height:100% !important;min-height:390px !important;object-fit:cover !important;object-position:center !important}
+#packages .package-content{grid-area:copy;display:flex;flex-direction:column;justify-content:flex-start !important;align-items:stretch;padding:34px 38px 30px !important}
+#packages .package-title-row{justify-content:flex-start}
+#packages .package-title-row h3{font-family:'Noto Naskh Arabic','IBM Plex Sans Arabic',serif;font-size:clamp(28px,3.3vw,41px);font-weight:600;line-height:1.45;margin:0;color:#30251e;letter-spacing:0}
+#packages .package-desc{font-size:14px;line-height:2.05;color:#746455;margin:12px 0 20px;min-height:0}
+#packages .price-row{justify-content:flex-start;gap:10px;padding:16px 0}
+#packages .price{font-size:42px;font-weight:600;color:#49382c}
+#packages .package ul{display:flex;flex-direction:column;gap:2px;font-size:13px;margin:14px 0 23px}
+#packages .package .btn{align-self:flex-start;width:auto;min-width:190px;margin-top:auto}
+#packages .package-badge{top:0;right:0;bottom:auto;border-radius:0;padding:9px 14px;background:#30251e;color:white}
+#packages .package.featured{border-color:#b59a7a;box-shadow:none}
+@media(max-width:700px){
+ #packages .packages{gap:14px}
+ #packages .package{grid-template-columns:minmax(112px, .78fr) minmax(0,1.22fr) !important;min-height:330px}
+ #packages .package-media,#packages .package-photo{height:100% !important;min-height:330px !important}
+ #packages .package-content{padding:19px 15px 18px !important}
+ #packages .package-title-row h3{font-size:clamp(21px,6vw,28px);line-height:1.55}
+ #packages .package-desc{font-size:11px;line-height:1.9;margin:8px 0 12px}
+ #packages .price-row{padding:10px 0;gap:5px;flex-wrap:wrap}
+ #packages .price{font-size:31px}
+ #packages .price-row small{font-size:10px}
+ #packages .package ul{font-size:10px;line-height:1.75;margin:10px 0 14px;gap:1px}
+ #packages .package .btn{align-self:stretch;width:100%;min-width:0;font-size:10px;padding:11px 8px}
+ #packages .package-badge{font-size:9px;padding:7px 9px}
+}
+
 </style>
 </head>
 <body>
