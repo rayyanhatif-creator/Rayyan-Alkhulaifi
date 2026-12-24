@@ -63,8 +63,10 @@ const {data:empData,error:empErr}=await db.from('hadeeqah_employees').select('id
 if(empErr)throw empErr;employees=empData||[];employeeMap=Object.fromEntries(employees.map(e=>[e.id,e]));
 const {data:logData,error:logErr}=await db.from('hadeeqah_audit_logs').select('id,actor_employee_id,actor_auth_user_id,action,entity_type,entity_id,booking_number,details,created_at').order('created_at',{ascending:false}).limit(250);
 if(logErr)throw logErr;logs=logData||[];
+const {data:todayLoginData,error:todayLoginError}=await db.from('hadeeqah_audit_logs').select('id,actor_employee_id,actor_auth_user_id,action,created_at').eq('action','login').gte('created_at',riyadhStartISO());
+if(todayLoginError)throw todayLoginError;
 const today=logs.filter(x=>x.created_at>=riyadhStartISO());
-const loginLogs=today.filter(x=>x.action==='login');
+const loginLogs=todayLoginData||[];
 const loginCounts={};loginLogs.forEach(x=>{const id=x.actor_employee_id||x.actor_auth_user_id||'unknown';loginCounts[id]=(loginCounts[id]||0)+1;});
 $('activeCount').textContent=employees.filter(e=>e.is_active).length;
 $('loginCount').textContent=loginLogs.length;
@@ -83,7 +85,7 @@ $('logout').addEventListener('click',async()=>{await db.auth.signOut();currentUs
 $('refresh').addEventListener('click',async()=>{try{await loadDashboard();showToast('تم تحديث البيانات.');}catch(e){showToast(e.message||'تعذر تحديث البيانات.');}});
 $('employeesRows').addEventListener('click',async e=>{const b=e.target.closest('button[data-employee]');if(!b)return;const id=b.dataset.employee;const active=b.dataset.active==='true';if(!confirm(active?'تفعيل حساب هذا الموظف؟':'إيقاف حساب هذا الموظف؟'))return;b.disabled=true;try{await callAdmin('set_employee_status',{employee_id:id,is_active:active});await loadDashboard();showToast(active?'تم تفعيل الموظف.':'تم إيقاف الموظف.');}catch(err){showToast(err.message||'تعذر تحديث حالة الموظف.');}finally{b.disabled=false;}});
 $('addEmployeeForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;message('addMsg','جارٍ إنشاء الحساب…',true);try{const {data,error}=await db.functions.invoke('hadeeqah-create-employee',{body:{display_name:$('empName').value.trim(),email:$('empEmail').value.trim(),employee_code:$('empCode').value.trim(),role:$('empRole').value,password:$('empPassword').value}});if(error)throw error;if(data?.error)throw new Error(data.error);$('addEmployeeForm').reset();message('addMsg','تم إنشاء حساب الموظف بنجاح.',true);await loadDashboard();switchTab('employees');showToast('تمت إضافة الموظف.');}catch(err){message('addMsg',err.message||'تعذر إنشاء حساب الموظف.');}finally{b.disabled=false;}});
-if(db){db.auth.getSession().then(async({data})=>{if(data.session){try{await callAdmin('log_login');}catch{}await loadDashboard();}});}
+if(db){db.auth.getSession().then(async({data})=>{if(data.session){await loadDashboard();}});}
 })();
 </script>
 </body></html>
