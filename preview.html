@@ -116,6 +116,78 @@ body.en .memories-copy{align-items:flex-start}
  .footer-top{display:block}.footer-links{margin-top:24px;gap:35px;flex-wrap:wrap}.footer-bottom{flex-direction:column;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Art direction revision: less template-like, editorial and photo-led */
+:root{--ink:#30251e;--green:#49382c;--green2:#6b513d;--cream:#f5efe5;--paper:#fffdf9;--sand:#e5d5bf;--muted:#817568;--gold:#b28a57;--line:#ded3c5;--shadow:0 10px 30px #30251e0a}
+body{background:#fffdf9;color:var(--ink)}
+.announcement{background:#30251e;font-size:11px;letter-spacing:.15px}
+.header{background:#fffdf9;border-bottom:1px solid #e4d9cc;backdrop-filter:none}
+.logo-mark{border-radius:2px;background:#49382c}
+.btn{border-radius:3px;box-shadow:none;transition:background .15s}
+.btn:hover{transform:none}
+.btn-green{background:#49382c}.btn-green:hover{background:#30251e}
+.btn-light{border-radius:3px;background:transparent;border-color:#bfb09e}
+.hero{background:#f5efe5;padding:48px 0 58px}
+.hero-layout{grid-template-columns:.9fr 1.1fr;gap:58px}
+.hero-copy{padding:0 0 0 10px}
+.eyebrow{border:0;border-radius:0;background:transparent;padding:0;color:#7b5d42;letter-spacing:.3px}
+.eyebrow:before{content:"";width:25px;height:1px;background:#b28a57}
+.hero h1{font-family:'IBM Plex Sans Arabic',serif;font-weight:500;letter-spacing:-1.6px;line-height:1.48}
+.hero h1 em{color:#7a573b}
+.hero p{font-size:14px;color:#6f6257}
+.hero-photo-frame{border-radius:0;box-shadow:none;min-height:500px}
+.hero-photo{height:500px;min-height:500px;object-fit:cover;object-position:center 42%;filter:none;transform:none}
+.photo-label{left:0;right:0;bottom:0;border:0;border-radius:0;background:#30251ee8;color:#fff;padding:14px 18px;backdrop-filter:none}
+.photo-label span{color:#e6d5bc}
+.float-note{display:none}
+.section{padding:76px 0}
+.section-soft{background:#f5efe5}
+.section-head{border-bottom:1px solid #d9cbbb;padding-bottom:24px;margin-bottom:28px}
+.kicker{letter-spacing:1px;color:#8a6747}
+.section-head h2{font-weight:500;letter-spacing:-.8px}
+.section-head p{font-size:12px}
+.benefits{gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.benefit{border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;padding:24px 22px;box-shadow:none}
+.benefit:last-child{border-left:0}
+.benefit-icon{background:transparent;border:1px solid #cbbba6;border-radius:50%;color:#6b513d}
+.benefit h3{font-weight:600}
+.package{border:1px solid #d8cabb;border-radius:0;box-shadow:none;transition:border-color .15s}
+.package:hover{transform:none;box-shadow:none;border-color:#8c7257}
+.package-media{height:270px;border-radius:0}
+.package-photo{object-fit:contain;background:#e9dfd0}
+.package-badge{top:auto;right:0;bottom:0;border:0;border-radius:0;background:#30251e;color:#fff;padding:8px 13px;font-weight:500}
+.package.featured{border-color:#49382c;box-shadow:none}
+.package.featured .package-badge{background:#49382c}
+.package-content{padding:23px 22px 22px}
+.package h3{font-weight:600}
+.package-desc{min-height:0}
+.price{color:#49382c}
+.package.featured .price{color:#49382c}
+.package .btn{border-radius:2px}
+.memories-card{border-radius:0;background:#49382c}
+.memories-copy{padding:40px}
+.memories .btn{border-radius:2px}
+.memories-photo img{object-fit:contain;background:#d8c7ae}
+.footer{background:#eee5d8;border-top:1px solid #d9cbbb}
+.footer .logo-mark{background:#49382c}
+@media(max-width:900px){.hero-layout{gap:28px}.hero-photo-frame,.hero-photo{height:420px;min-height:420px}}
+@media(max-width:700px){
+ .hero{padding:30px 0 38px}
+ .hero-layout{grid-template-columns:1fr;gap:22px}
+ .hero-copy{padding:0}
+ .hero-photo-frame,.hero-photo{height:340px;min-height:340px}
+ .hero-photo-frame{border-radius:0}
+ .section{padding:55px 0}
+ .section-head{border-bottom:1px solid #d9cbbb;padding-bottom:18px}
+ .benefits{grid-template-columns:1fr;border-bottom:0}
+ .benefit{border-left:0;border-bottom:1px solid var(--line);padding:16px 0}
+ .benefit:last-child{border-bottom:1px solid var(--line)}
+ .package-media{height:250px}
+ .package-content{padding:20px}
+ .memories-card{border-radius:0}
+ .memories-copy{padding:27px 22px}
+}
+
 </style>
 </head>
 <body>
@@ -134,7 +206,7 @@ body.en .memories-copy{align-items:flex-start}
 <div class="hero-actions"><a class="btn btn-green" href="#packages" data-ar="شاهد الباقات والأسعار ←" data-en="View packages and prices →">شاهد الباقات والأسعار ←</a><a class="btn btn-light" href="#about" data-ar="اكتشف الحديقة" data-en="Discover the garden">اكتشف الحديقة</a></div>
 <div class="hero-points"><span><b>✦</b><span data-ar="تفاعل مع الطيور الأليفة" data-en="Friendly bird encounters">تفاعل مع الطيور الأليفة</span></span><span><b>✦</b><span data-ar="تجربة مناسبة للعائلة" data-en="Family-friendly experience">تجربة مناسبة للعائلة</span></span></div>
 </div>
-<div class="hero-visual"><div class="hero-photo-frame"><img class="hero-photo" src="https://i.postimg.cc/SJ3Rvt2C/21655392-545c-45bb-81db-e4b38b23dddc.jpg" alt="صورة حقيقية من حديقة طيور الريان"><div class="photo-label"><div><strong data-ar="أهلًا بك في عالم الطيور" data-en="Welcome to the world of birds">أهلًا بك في عالم الطيور</strong><br><span data-ar="حديقة طيور الريان · الرياض" data-en="AlRayan Bird Garden · Riyadh">حديقة طيور الريان · الرياض</span></div><span>✦</span></div></div><div class="float-note" data-ar="ذكريات تستحق المشاركة" data-en="Memories worth sharing">ذكريات تستحق المشاركة</div></div>
+<div class="hero-visual"><div class="hero-photo-frame"><img class="hero-photo" src="https://i.postimg.cc/SJ3Rvt2C/21655392-545c-45bb-81db-e4b38b23dddc.jpg" alt="صورة حقيقية من حديقة طيور الريان" loading="eager" fetchpriority="high" decoding="async"><div class="photo-label"><div><strong data-ar="أهلًا بك في عالم الطيور" data-en="Welcome to the world of birds">أهلًا بك في عالم الطيور</strong><br><span data-ar="حديقة طيور الريان · الرياض" data-en="AlRayan Bird Garden · Riyadh">حديقة طيور الريان · الرياض</span></div><span>✦</span></div></div><div class="float-note" data-ar="ذكريات تستحق المشاركة" data-en="Memories worth sharing">ذكريات تستحق المشاركة</div></div>
 </div></section>
 <section class="section" id="about"><div class="wrap"><div class="section-head"><div><div class="kicker" data-ar="تجربة أقرب للطبيعة" data-en="CLOSER TO NATURE">تجربة أقرب للطبيعة</div><h2 data-ar="مو مجرد زيارة،<br>لحظة تعيشها." data-en="More than a visit,<br>a moment to remember.">مو مجرد زيارة،<br>لحظة تعيشها.</h2></div><p data-ar="نبي كل زائر يعيش تجربة مريحة وممتعة، ويتعرف على الطيور الأليفة عن قرب في أجواء مناسبة للأفراد والعائلات." data-en="We want every visitor to enjoy a relaxed, memorable experience and meet friendly birds up close in a welcoming setting for individuals and families.">نبي كل زائر يعيش تجربة مريحة وممتعة، ويتعرف على الطيور الأليفة عن قرب في أجواء مناسبة للأفراد والعائلات.</p></div>
 <div class="benefits">
@@ -144,12 +216,12 @@ body.en .memories-copy{align-items:flex-start}
 </div></div></section>
 <section class="section section-soft" id="packages"><div class="wrap"><div class="section-head"><div><div class="kicker" data-ar="اختر تجربتك" data-en="CHOOSE YOUR EXPERIENCE">اختر تجربتك</div><h2 data-ar="الباقات والزيارات" data-en="Packages & visits">الباقات والزيارات</h2></div><p data-ar="تعرّف على خيارات الزيارة واختر الباقة الأنسب لك. الأسعار والتفاصيل الظاهرة هنا بيانات تصميم أولية، ويمكن تجهيزها لاحقًا لتدار من لوحة الإدارة." data-en="Explore the visit options and choose the package that suits you. Prices and details shown here are design placeholders and can later be managed through an admin dashboard.">تعرّف على خيارات الزيارة واختر الباقة الأنسب لك. الأسعار والتفاصيل الظاهرة هنا بيانات تصميم أولية، ويمكن تجهيزها لاحقًا لتدار من لوحة الإدارة.</p></div>
 <div class="packages">
-<article class="package"><div class="package-media"><img class="package-photo" src="https://i.postimg.cc/TpF14HL9/IMG-0796.jpg" alt="إطعام الطيور الأليفة"><span class="package-badge" data-ar="زيارة فردية" data-en="INDIVIDUAL VISIT">زيارة فردية</span></div><div class="package-content"><div class="package-title-row"><h3 data-ar="زيارة فردية" data-en="Individual visit">زيارة فردية</h3></div><p class="package-desc" data-ar="خيار مرن لاكتشاف الحديقة والتفاعل مع الطيور الأليفة." data-en="A flexible way to explore the garden and meet friendly birds.">خيار مرن لاكتشاف الحديقة والتفاعل مع الطيور الأليفة.</p><div class="price-row"><span class="price">30</span><small data-ar="ر.س للشخص" data-en="SAR per person">ر.س للشخص</small></div><ul><li data-ar="دخول الحديقة" data-en="Garden entry">دخول الحديقة</li><li data-ar="تجربة تفاعلية مع الطيور" data-en="Interactive bird experience">تجربة تفاعلية مع الطيور</li><li data-ar="مناسبة للزيارة الفردية" data-en="Ideal for individual visits">مناسبة للزيارة الفردية</li></ul><a class="btn btn-light" href="booking.html?package=individual" data-ar="عرض تفاصيل الباقة ←" data-en="View package details →">عرض تفاصيل الباقة ←</a></div></article>
-<article class="package featured"><div class="package-media"><img class="package-photo" src="https://i.postimg.cc/4mqySF7t/31e4cc95-209d-49df-9d41-fbb98be83673.jpg" alt="التفاعل مع الطيور الأليفة"><span class="package-badge" data-ar="الأكثر اختيارًا" data-en="POPULAR CHOICE">الأكثر اختيارًا</span></div><div class="package-content"><div class="package-title-row"><h3 data-ar="باقة الأصدقاء والعائلة" data-en="Friends & family">باقة الأصدقاء والعائلة</h3></div><p class="package-desc" data-ar="وقت أجمل مع من تحب في زيارة واحدة." data-en="A better moment with your favorite people in one visit.">وقت أجمل مع من تحب في زيارة واحدة.</p><div class="price-row"><span class="price">150</span><small data-ar="ر.س حتى 5 أشخاص · أيام الأسبوع" data-en="SAR up to 5 people · weekdays">ر.س حتى 5 أشخاص · أيام الأسبوع</small></div><ul><li data-ar="حتى 5 أشخاص" data-en="Up to 5 people">حتى 5 أشخاص</li><li data-ar="30 ر.س لكل شخص إضافي" data-en="SAR 30 per additional person">30 ر.س لكل شخص إضافي</li><li data-ar="تأكيد الموعد قبل الزيارة" data-en="Confirm visit time in advance">تأكيد الموعد قبل الزيارة</li></ul><a class="btn btn-green" href="booking.html?package=weekday" data-ar="عرض تفاصيل الباقة ←" data-en="View package details →">عرض تفاصيل الباقة ←</a></div></article>
-<article class="package"><div class="package-media"><img class="package-photo" src="https://i.postimg.cc/jLm2Fkw7/5fcd79ca-d808-476d-afc9-00110bc4bd77.jpg" alt="طيور الحديقة"><span class="package-badge" data-ar="نهاية الأسبوع" data-en="WEEKEND">نهاية الأسبوع</span></div><div class="package-content"><div class="package-title-row"><h3 data-ar="باقة نهاية الأسبوع" data-en="Weekend package">باقة نهاية الأسبوع</h3></div><p class="package-desc" data-ar="خلّ نهاية الأسبوع فرصة لتجربة مختلفة وصناعة ذكرى." data-en="Make the weekend a chance for a different experience and a new memory.">خلّ نهاية الأسبوع فرصة لتجربة مختلفة وصناعة ذكرى.</p><div class="price-row"><span class="price">200</span><small data-ar="ر.س حتى 5 أشخاص" data-en="SAR up to 5 people">ر.س حتى 5 أشخاص</small></div><ul><li data-ar="حتى 5 أشخاص" data-en="Up to 5 people">حتى 5 أشخاص</li><li data-ar="30 ر.س لكل شخص إضافي" data-en="SAR 30 per additional person">30 ر.س لكل شخص إضافي</li><li data-ar="المواعيد حسب التوفر" data-en="Subject to availability">المواعيد حسب التوفر</li></ul><a class="btn btn-light" href="booking.html?package=weekend" data-ar="عرض تفاصيل الباقة ←" data-en="View package details →">عرض تفاصيل الباقة ←</a></div></article>
+<article class="package"><div class="package-media"><img class="package-photo" src="https://i.postimg.cc/TpF14HL9/IMG-0796.jpg" alt="إطعام الطيور الأليفة" loading="lazy" decoding="async"><span class="package-badge" data-ar="زيارة فردية" data-en="INDIVIDUAL VISIT">زيارة فردية</span></div><div class="package-content"><div class="package-title-row"><h3 data-ar="زيارة فردية" data-en="Individual visit">زيارة فردية</h3></div><p class="package-desc" data-ar="خيار مرن لاكتشاف الحديقة والتفاعل مع الطيور الأليفة." data-en="A flexible way to explore the garden and meet friendly birds.">خيار مرن لاكتشاف الحديقة والتفاعل مع الطيور الأليفة.</p><div class="price-row"><span class="price">30</span><small data-ar="ر.س للشخص" data-en="SAR per person">ر.س للشخص</small></div><ul><li data-ar="دخول الحديقة" data-en="Garden entry">دخول الحديقة</li><li data-ar="تجربة تفاعلية مع الطيور" data-en="Interactive bird experience">تجربة تفاعلية مع الطيور</li><li data-ar="مناسبة للزيارة الفردية" data-en="Ideal for individual visits">مناسبة للزيارة الفردية</li></ul><a class="btn btn-light" href="booking.html?package=individual" data-ar="عرض تفاصيل الباقة ←" data-en="View package details →">عرض تفاصيل الباقة ←</a></div></article>
+<article class="package featured"><div class="package-media"><img class="package-photo" src="https://i.postimg.cc/4mqySF7t/31e4cc95-209d-49df-9d41-fbb98be83673.jpg" alt="التفاعل مع الطيور الأليفة" loading="lazy" decoding="async"><span class="package-badge" data-ar="الأكثر اختيارًا" data-en="POPULAR CHOICE">الأكثر اختيارًا</span></div><div class="package-content"><div class="package-title-row"><h3 data-ar="باقة الأصدقاء والعائلة" data-en="Friends & family">باقة الأصدقاء والعائلة</h3></div><p class="package-desc" data-ar="وقت أجمل مع من تحب في زيارة واحدة." data-en="A better moment with your favorite people in one visit.">وقت أجمل مع من تحب في زيارة واحدة.</p><div class="price-row"><span class="price">150</span><small data-ar="ر.س حتى 5 أشخاص · أيام الأسبوع" data-en="SAR up to 5 people · weekdays">ر.س حتى 5 أشخاص · أيام الأسبوع</small></div><ul><li data-ar="حتى 5 أشخاص" data-en="Up to 5 people">حتى 5 أشخاص</li><li data-ar="30 ر.س لكل شخص إضافي" data-en="SAR 30 per additional person">30 ر.س لكل شخص إضافي</li><li data-ar="تأكيد الموعد قبل الزيارة" data-en="Confirm visit time in advance">تأكيد الموعد قبل الزيارة</li></ul><a class="btn btn-green" href="booking.html?package=weekday" data-ar="عرض تفاصيل الباقة ←" data-en="View package details →">عرض تفاصيل الباقة ←</a></div></article>
+<article class="package"><div class="package-media"><img class="package-photo" src="https://i.postimg.cc/jLm2Fkw7/5fcd79ca-d808-476d-afc9-00110bc4bd77.jpg" alt="طيور الحديقة" loading="lazy" decoding="async"><span class="package-badge" data-ar="نهاية الأسبوع" data-en="WEEKEND">نهاية الأسبوع</span></div><div class="package-content"><div class="package-title-row"><h3 data-ar="باقة نهاية الأسبوع" data-en="Weekend package">باقة نهاية الأسبوع</h3></div><p class="package-desc" data-ar="خلّ نهاية الأسبوع فرصة لتجربة مختلفة وصناعة ذكرى." data-en="Make the weekend a chance for a different experience and a new memory.">خلّ نهاية الأسبوع فرصة لتجربة مختلفة وصناعة ذكرى.</p><div class="price-row"><span class="price">200</span><small data-ar="ر.س حتى 5 أشخاص" data-en="SAR up to 5 people">ر.س حتى 5 أشخاص</small></div><ul><li data-ar="حتى 5 أشخاص" data-en="Up to 5 people">حتى 5 أشخاص</li><li data-ar="30 ر.س لكل شخص إضافي" data-en="SAR 30 per additional person">30 ر.س لكل شخص إضافي</li><li data-ar="المواعيد حسب التوفر" data-en="Subject to availability">المواعيد حسب التوفر</li></ul><a class="btn btn-light" href="booking.html?package=weekend" data-ar="عرض تفاصيل الباقة ←" data-en="View package details →">عرض تفاصيل الباقة ←</a></div></article>
 </div><p class="note" data-ar="ملاحظة: الأسعار والتفاصيل المعروضة للتصميم فقط، ويمكن تغييرها لاحقًا من لوحة الإدارة بعد تجهيزها. لم يتم تعديل نظام الحجز أو ربط الأسعار بلوحة الإدارة في هذه المرحلة." data-en="Note: Prices and details are shown for design purposes only and can be managed later once the admin dashboard is built. Booking logic and admin pricing have not been changed in this stage.">ملاحظة: الأسعار والتفاصيل المعروضة للتصميم فقط، ويمكن تغييرها لاحقًا من لوحة الإدارة بعد تجهيزها. لم يتم تعديل نظام الحجز أو ربط الأسعار بلوحة الإدارة في هذه المرحلة.</p>
 </div></section>
-<section class="memories" id="memories"><div class="wrap"><div class="memories-card"><div class="memories-copy"><div class="kicker" data-ar="ذكريات زوارنا" data-en="VISITOR MEMORIES">ذكريات زوارنا</div><h2 data-ar="أضف ذكراك." data-en="Add your memory.">أضف ذكراك.</h2><p data-ar="كل زيارة لها حكاية. قريبًا، مساحة تجمع اللحظات الجميلة التي يشاركها زوار حديقة طيور الريان." data-en="Every visit has a story. A space for visitors to share their favorite AlRayan Bird Garden moments is coming soon.">كل زيارة لها حكاية. قريبًا، مساحة تجمع اللحظات الجميلة التي يشاركها زوار حديقة طيور الريان.</p><a class="btn" href="#memories" aria-label="صفحة صور الزوار" data-ar="صور الزوار — قريبًا" data-en="Visitor photos — coming soon">صور الزوار — قريبًا</a></div><div class="memories-photo"><img src="https://i.postimg.cc/bsWrBFD1/22a2ee78-cd2b-4221-9d4d-3be7e2b859a7.jpg" alt="لحظة من حديقة طيور الريان"></div></div></div></section>
+<section class="memories" id="memories"><div class="wrap"><div class="memories-card"><div class="memories-copy"><div class="kicker" data-ar="ذكريات زوارنا" data-en="VISITOR MEMORIES">ذكريات زوارنا</div><h2 data-ar="أضف ذكراك." data-en="Add your memory.">أضف ذكراك.</h2><p data-ar="كل زيارة لها حكاية. قريبًا، مساحة تجمع اللحظات الجميلة التي يشاركها زوار حديقة طيور الريان." data-en="Every visit has a story. A space for visitors to share their favorite AlRayan Bird Garden moments is coming soon.">كل زيارة لها حكاية. قريبًا، مساحة تجمع اللحظات الجميلة التي يشاركها زوار حديقة طيور الريان.</p><a class="btn" href="#memories" aria-label="صفحة صور الزوار" data-ar="صور الزوار — قريبًا" data-en="Visitor photos — coming soon">صور الزوار — قريبًا</a></div><div class="memories-photo"><img src="https://i.postimg.cc/bsWrBFD1/22a2ee78-cd2b-4221-9d4d-3be7e2b859a7.jpg" alt="لحظة من حديقة طيور الريان" loading="lazy" decoding="async"></div></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="logo" href="#home"><span class="logo-mark">✦</span><span class="logo-title" data-ar="حديقة طيور الريان" data-en="AlRayan Bird Garden">حديقة طيور الريان<span class="logo-sub">ALRAYAN BIRD GARDEN</span></span></a><p data-ar="تجربة أقرب إلى الطبيعة، ولحظات تفاعلية مع الطيور الأليفة في الرياض." data-en="A closer connection to nature, with memorable encounters with friendly birds in Riyadh.">تجربة أقرب إلى الطبيعة، ولحظات تفاعلية مع الطيور الأليفة في الرياض.</p></div><div class="footer-links"><div><h4 data-ar="استكشف" data-en="EXPLORE">استكشف</h4><a href="#about" data-ar="عن الحديقة" data-en="About the garden">عن الحديقة</a><a href="#packages" data-ar="الباقات والأسعار" data-en="Packages & pricing">الباقات والأسعار</a><a href="#memories" data-ar="أضف ذكراك" data-en="Add your memory">أضف ذكراك</a></div><div><h4 data-ar="الزيارة" data-en="VISIT">الزيارة</h4><a href="booking.html" data-ar="معاينة صفحة الحجز" data-en="Booking page preview">معاينة صفحة الحجز</a></div></div></div><div class="footer-bottom"><span data-ar="© حديقة طيور الريان — معاينة تصميم" data-en="© AlRayan Bird Garden — design preview">© حديقة طيور الريان — معاينة تصميم</span><span data-ar="التصميم قيد المراجعة قبل الإطلاق" data-en="Design preview — under review">التصميم قيد المراجعة قبل الإطلاق</span></div></div></footer>
 <script>
