@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#203c2d">
+<title>إدارة حديقة طيور الريان</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--ink:#26372b;--green:#294c3b;--green2:#456b50;--cream:#f6f2e9;--paper:#fffdf8;--line:#e7dfd1;--muted:#7b7a70;--gold:#b99b61;--red:#a44237;--shadow:0 12px 36px #26372b0c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 28px));margin:auto}.top{background:var(--paper);border-bottom:1px solid var(--line)}.topin{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.mark{width:42px;height:42px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:22px}.brand small{display:block;font-size:10px;font-weight:400;color:var(--muted)}.button{border:1px solid var(--line);border-radius:10px;padding:10px 15px;background:white;color:var(--ink);font-weight:700}.primary{background:var(--green);color:white;border-color:var(--green)}.danger{color:var(--red)}.main{padding:30px 0 60px}.headline{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px}.headline h1{margin:0;font-size:clamp(25px,4vw,36px);font-weight:700}.headline p{margin:5px 0 0;color:var(--muted);font-size:13px}.status{font-size:12px;color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.login{width:min(440px,100%);margin:6vh auto}.login h1{margin:0 0 5px;font-size:26px}.login p{color:var(--muted);font-size:13px;margin:0 0 22px}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:700;color:#555c50}.field input,.field select{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px;outline-color:var(--green2)}.msg{font-size:12px;margin-top:12px;color:var(--red);min-height:20px}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}.stat span{font-size:12px;color:var(--muted);display:block}.stat strong{font-size:28px;display:block;margin-top:4px;color:var(--green)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{border:1px solid var(--line);background:var(--paper);padding:9px 14px;border-radius:999px;color:var(--muted);font-size:12px;font-weight:700}.tab.active{background:var(--green);border-color:var(--green);color:white}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.section-title h2{font-size:18px;margin:0}.section-title p{font-size:12px;color:var(--muted);margin:4px 0 0}.grid-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.form-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:680px;background:white}th,td{text-align:right;padding:12px 14px;border-bottom:1px solid #eee8de;font-size:12px;vertical-align:middle}th{background:#f7f3eb;color:#686b60;font-weight:700;white-space:nowrap}tr:last-child td{border-bottom:0}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:10px;background:#e5eee5;color:#315a3c}.pill.off{background:#f8e8e4;color:#99453b}.smallbtn{padding:6px 10px;font-size:11px;border-radius:8px}.activity{display:grid;gap:0}.event{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:18px}.event:last-child{border:0}.event strong{display:block;font-size:12px}.event p{font-size:11px;color:var(--muted);margin:3px 0 0}.event time{font-size:10px;color:var(--muted);white-space:nowrap}.empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}.toast{padding:11px 13px;border-radius:10px;background:#e6efe5;color:#315a3c;font-size:12px;margin-bottom:14px}.note{font-size:11px;color:var(--muted);margin-top:10px}.loading{opacity:.65;pointer-events:none}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.headline{align-items:flex-start;flex-direction:column}.panel{padding:16px}.grid-form{grid-template-columns:1fr}.topin{min-height:68px}.brand{font-size:13px}.event{gap:8px}.event time{white-space:normal;text-align:left}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin"><div class="brand"><span class="mark">♧</span><span>حديقة طيور الريان<small>لوحة الإدارة والموظفين</small></span></div><div id="topActions" class="hidden"><span id="who" class="status"></span> <button id="logout" class="button">تسجيل الخروج</button></div></div></header>
+<main class="wrap main">
+<section id="loginPanel" class="panel login">
+<h1>تسجيل دخول المشرف</h1><p>سجّل الدخول بحساب المشرف لعرض نشاط الموظفين وإدارة حساباتهم.</p>
+<form id="loginForm"><div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required></div><div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required></div><button class="button primary" style="width:100%" type="submit">دخول إلى لوحة الإدارة</button><div id="loginMsg" class="msg" role="status"></div></form>
+</section>
+<section id="dashboard" class="hidden">
+<div class="headline"><div><h1>نظرة عامة</h1><p>متابعة حسابات الموظفين وسجل العمليات المسجلة في النظام.</p></div><button id="refresh" class="button">تحديث البيانات ↻</button></div>
+<div id="toast" class="toast hidden"></div>
+<div class="stats">
+<div class="stat"><span>الموظفون النشطون</span><strong id="activeCount">—</strong></div>
+<div class="stat"><span>تسجيلات الدخول اليوم</span><strong id="loginCount">—</strong></div>
+<div class="stat"><span>عمليات اليوم</span><strong id="activityCount">—</strong></div>
+<div class="stat"><span>آخر تحديث</span><strong id="updatedAt" style="font-size:16px">—</strong></div>
+</div>
+<div class="tabs"><button class="tab active" data-tab="employees">الموظفون</button><button class="tab" data-tab="activity">سجل النشاط</button><button class="tab" data-tab="add">إضافة موظف</button></div>
+<section id="employeesTab" class="panel"><div class="section-title"><div><h2>حسابات الموظفين</h2><p>عدد مرات تسجيل الدخول اليوم محسوب حسب توقيت الرياض.</p></div></div><div class="tablewrap"><table><thead><tr><th>اسم الموظف</th><th>البريد الإلكتروني</th><th>الدور</th><th>دخول اليوم</th><th>الحالة</th><th>إجراء</th></tr></thead><tbody id="employeesRows"></tbody></table></div><div id="employeesEmpty" class="empty hidden">لا توجد حسابات موظفين لعرضها.</div></section>
+<section id="activityTab" class="panel hidden"><div class="section-title"><div><h2>آخر العمليات</h2><p>تشمل تسجيل الدخول وتفعيل الموظفين وتعطيلهم والعمليات المسجلة في سجل النظام.</p></div></div><div id="activityRows" class="activity"></div></section>
+<section id="addTab" class="panel hidden"><div class="section-title"><div><h2>إضافة موظف جديد</h2><p>ينشأ حساب مستقل بالبريد الإلكتروني وكلمة مرور، ولا تُعرض كلمة المرور بعد الحفظ.</p></div></div>
+<form id="addEmployeeForm"><div class="grid-form"><div class="field"><label for="empName">اسم الموظف</label><input id="empName" required minlength="2" maxlength="120" autocomplete="off"></div><div class="field"><label for="empEmail">البريد الإلكتروني</label><input id="empEmail" type="email" required autocomplete="off"></div><div class="field"><label for="empCode">رمز الموظف (اختياري)</label><input id="empCode" maxlength="40" autocomplete="off"></div><div class="field"><label for="empRole">الصلاحية</label><select id="empRole"><option value="reception">موظف استقبال</option><option value="booking_employee">موظف حجوزات</option></select></div><div class="field"><label for="empPassword">كلمة مرور أولية (6 أحرف على الأقل)</label><input id="empPassword" type="password" minlength="6" maxlength="128" required autocomplete="new-password"></div></div><div class="form-actions"><button class="button primary" type="submit">إنشاء حساب الموظف</button><button class="button" type="reset">مسح الحقول</button></div><div id="addMsg" class="msg" role="status"></div></form><p class="note">نصيحة: أعطِ كل موظف كلمة مرور أولية مختلفة، واطلب منه تغييرها بعد أول دخول. لا تستخدم كلمة مرور حسابك الشخصي.</p></section>
+</section>
+</main>
+<script>
+(() => {
+const SB_URL='https://daqtkhhlqlkpypffecel.supabase.co';
+const SB_KEY='sb_publishable_mwiKjxLYtMCXwZ_ZdC7TLA_6Gz4GbiD';
+const db=window.supabase?.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+let currentUser=null, employeeMap={}, employees=[], logs=[];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const roleName=r=>r==='supervisor'?'مشرف':r==='reception'?'استقبال':'حجوزات';
+const actionName=a=>({login:'تسجيل دخول',employee_activated:'تفعيل موظف',employee_deactivated:'إيقاف موظف',booking_created:'إضافة حجز',booking_updated:'تعديل حجز',booking_deleted:'حذف حجز',pricing_updated:'تعديل الأسعار',package_updated:'تعديل باقة'}[a]||a||'عملية');
+const fmtDate=v=>new Intl.DateTimeFormat('ar-SA',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Riyadh'}).format(new Date(v));
+function riyadhStartISO(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return new Date(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day))-3*60*60*1000).toISOString();}
+function message(id,txt,ok=false){$(id).textContent=txt;$(id).style.color=ok?'#315a3c':'var(--red)';}
+function showToast(txt){$('toast').textContent=txt;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3500);}
+function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['employees','activity','add'].forEach(x=>$(x+'Tab').classList.toggle('hidden',x!==tab));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+async function callAdmin(action,extra={}){const {data,error}=await db.functions.invoke('hadeeqah-admin-tools',{body:{action,...extra}});if(error)throw error;if(data?.error)throw new Error(data.error);return data;}
+async function loadDashboard(){
+$('dashboard').classList.add('loading');
+try{
+const {data:{user},error:userError}=await db.auth.getUser();if(userError||!user)throw new Error('انتهت جلسة الدخول.');
+currentUser=user;
+const {data:me,error:meErr}=await db.from('hadeeqah_employees').select('id,display_name,role,is_active').eq('auth_user_id',user.id).maybeSingle();
+if(meErr)throw meErr;if(!me||me.role!=='supervisor'||!me.is_active){await db.auth.signOut();throw new Error('هذا الحساب ليس حساب مشرف نشطًا.');}
+$('who').textContent='أهلًا، '+me.display_name;
+const {data:empData,error:empErr}=await db.from('hadeeqah_employees').select('id,display_name,email,role,is_active,created_at').order('created_at',{ascending:false});
+if(empErr)throw empErr;employees=empData||[];employeeMap=Object.fromEntries(employees.map(e=>[e.id,e]));
+const {data:logData,error:logErr}=await db.from('hadeeqah_audit_logs').select('id,actor_employee_id,actor_auth_user_id,action,entity_type,entity_id,booking_number,details,created_at').order('created_at',{ascending:false}).limit(250);
+if(logErr)throw logErr;logs=logData||[];
+const {data:todayLoginData,error:todayLoginError}=await db.from('hadeeqah_audit_logs').select('id,actor_employee_id,actor_auth_user_id,action,created_at').eq('action','login').gte('created_at',riyadhStartISO());
+if(todayLoginError)throw todayLoginError;
+const today=logs.filter(x=>x.created_at>=riyadhStartISO());
+const loginLogs=todayLoginData||[];
+const loginCounts={};loginLogs.forEach(x=>{const id=x.actor_employee_id||x.actor_auth_user_id||'unknown';loginCounts[id]=(loginCounts[id]||0)+1;});
+$('activeCount').textContent=employees.filter(e=>e.is_active).length;
+$('loginCount').textContent=loginLogs.length;
+$('activityCount').textContent=today.filter(x=>x.action!=='login').length;
+$('updatedAt').textContent=new Intl.DateTimeFormat('ar-SA',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'}).format(new Date());
+const staff=employees.filter(e=>e.role!=='supervisor');
+$('employeesRows').innerHTML=staff.map(e=>'<tr><td><strong>'+esc(e.display_name)+'</strong></td><td>'+esc(e.email||'—')+'</td><td>'+esc(roleName(e.role))+'</td><td><strong>'+Number(loginCounts[e.id]||0)+'</strong></td><td><span class="pill '+(e.is_active?'':'off')+'">'+(e.is_active?'نشط':'موقوف')+'</span></td><td><button class="button smallbtn '+(e.is_active?'danger':'primary')+'" data-employee="'+esc(e.id)+'" data-active="'+(!e.is_active)+'">'+(e.is_active?'إيقاف':'تفعيل')+'</button></td></tr>').join('');
+$('employeesEmpty').classList.toggle('hidden',staff.length>0);
+$('activityRows').innerHTML=logs.slice(0,80).map(x=>{const emp=employeeMap[x.actor_employee_id];const details=x.details||{};const who=emp?.display_name||details.email||'حساب غير معروف';let extra='';if(details.employee_name)extra=' — '+esc(details.employee_name);if(x.booking_number)extra+=' — الحجز #'+esc(x.booking_number);return '<article class="event"><div><strong>'+esc(actionName(x.action))+extra+'</strong><p>'+esc(who)+' · '+esc(x.entity_type||'سجل')+'</p></div><time>'+esc(fmtDate(x.created_at))+'</time></article>';}).join('')||'<div class="empty">لا توجد عمليات مسجلة حتى الآن.</div>';
+$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('topActions').classList.remove('hidden');
+}catch(e){$('loginPanel').classList.remove('hidden');$('dashboard').classList.add('hidden');message('loginMsg',e.message||'تعذر تحميل لوحة الإدارة.');}
+finally{$('dashboard').classList.remove('loading');}
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();if(!db){message('loginMsg','تعذر الاتصال بخدمة تسجيل الدخول.');return;}message('loginMsg','جارٍ التحقق من الحساب…',true);try{const {data,error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await callAdmin('log_login');await loadDashboard();if(!$('dashboard').classList.contains('hidden'))message('loginMsg','');}catch(err){message('loginMsg',err.message||'تعذر تسجيل الدخول.');}});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();currentUser=null;$('topActions').classList.add('hidden');$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('password').value='';message('loginMsg','تم تسجيل الخروج.',true);});
+$('refresh').addEventListener('click',async()=>{try{await loadDashboard();showToast('تم تحديث البيانات.');}catch(e){showToast(e.message||'تعذر تحديث البيانات.');}});
+$('employeesRows').addEventListener('click',async e=>{const b=e.target.closest('button[data-employee]');if(!b)return;const id=b.dataset.employee;const active=b.dataset.active==='true';if(!confirm(active?'تفعيل حساب هذا الموظف؟':'إيقاف حساب هذا الموظف؟'))return;b.disabled=true;try{await callAdmin('set_employee_status',{employee_id:id,is_active:active});await loadDashboard();showToast(active?'تم تفعيل الموظف.':'تم إيقاف الموظف.');}catch(err){showToast(err.message||'تعذر تحديث حالة الموظف.');}finally{b.disabled=false;}});
+$('addEmployeeForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;message('addMsg','جارٍ إنشاء الحساب…',true);try{const {data,error}=await db.functions.invoke('hadeeqah-create-employee',{body:{display_name:$('empName').value.trim(),email:$('empEmail').value.trim(),employee_code:$('empCode').value.trim(),role:$('empRole').value,password:$('empPassword').value}});if(error)throw error;if(data?.error)throw new Error(data.error);$('addEmployeeForm').reset();message('addMsg','تم إنشاء حساب الموظف بنجاح.',true);await loadDashboard();switchTab('employees');showToast('تمت إضافة الموظف.');}catch(err){message('addMsg',err.message||'تعذر إنشاء حساب الموظف.');}finally{b.disabled=false;}});
+if(db){db.auth.getSession().then(async({data})=>{if(data.session){await loadDashboard();}});}
+})();
+</script>
+</body></html>
