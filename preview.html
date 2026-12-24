@@ -46,9 +46,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .scroll-note{position:absolute;left:30px;bottom:32px;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;color:#f0e4d4;font-size:9px;letter-spacing:2px}
 .scroll-note:after{content:"";width:1px;height:44px;background:#d1b18a}
 .section{padding:100px 0}
-.package-photo{width:100%;height:178px;object-fit:cover;object-position:center;display:block;margin:0 0 22px;background:#e7dccb;filter:none;image-rendering:auto}
-.package.featured .package-photo{height:178px}
-@media(max-width:700px){.package-photo{height:200px}}
+.package-photo{width:calc(100% + 54px);height:205px;object-fit:cover;object-position:center;display:block;margin:-31px -27px 22px;background:#e7dccb;filter:none;image-rendering:auto}
+.package.featured .package-photo{height:205px}
+@media(max-width:700px){.package-photo{width:calc(100% + 44px);height:210px;margin:-25px -22px 20px}.package.featured .package-photo{height:210px}}
 .section.light{background:var(--cream);color:var(--ink)}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:38px}
 .section-head h2{font-size:clamp(31px,4vw,49px);line-height:1.4;font-weight:500;letter-spacing:-.7px;margin:11px 0 0}
