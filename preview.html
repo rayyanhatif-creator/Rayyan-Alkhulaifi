@@ -3,156 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101a13">
-<meta name="description" content="معاينة التصميم الجديد لموقع حديقة طيور الريان — تجربة فاخرة بين الطيور الأليفة والطبيعة.">
+<meta name="theme-color" content="#294c3b">
+<meta name="description" content="معاينة تصميم حديقة طيور الريان — تجربة تفاعلية مع الطيور الأليفة في الرياض.">
 <title>معاينة التصميم | حديقة طيور الريان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
-:root{--ink:#302820;--ink2:#493a2f;--cream:#f6f1e8;--paper:#fffdf8;--sand:#e7dccb;--muted:#7d7164;--gold:#a17d51;--line:#d9cdbb;--serif:Georgia,'Times New Roman',serif}
+:root{--ink:#2f2b25;--green:#294c3b;--green2:#3f654f;--cream:#f7f3ec;--paper:#fff;--sand:#e8ddcd;--muted:#7d776d;--gold:#b58a56;--line:#e8e0d5;--shadow:0 18px 50px #2d281b0d}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:'IBM Plex Sans Arabic',Arial,sans-serif;line-height:1.8}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.wrap{width:min(1240px,calc(100% - 56px));margin-inline:auto}
-.announcement{background:var(--ink);color:#f4e8d4;text-align:center;padding:7px 14px;font-size:11px;letter-spacing:.3px}
-.header{position:sticky;top:0;z-index:50;background:#fffdf8f2;backdrop-filter:blur(16px);border-bottom:1px solid #e7dfd3}
+.wrap{width:min(1180px,calc(100% - 48px));margin-inline:auto}
+.announcement{background:var(--green);color:#f8f3eb;text-align:center;padding:8px 12px;font-size:11px}
+.header{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.logo{display:flex;align-items:center;gap:12px;white-space:nowrap}
-.logo-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:20px}
-.logo-title{font-size:15px;font-weight:700;line-height:1.45}
-.logo-sub{display:block;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:2px;color:var(--gold);direction:ltr;text-align:right}
-.links{display:flex;align-items:center;gap:30px;font-size:12px;color:#5e5145}
-.links a{transition:color .2s}.links a:hover{color:var(--gold)}
-.nav-actions{display:flex;align-items:center;gap:9px}
-.lang,.menu{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 13px;font-size:11px}
+.logo{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.logo-mark{width:43px;height:43px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:21px}
+.logo-title{font-size:15px;font-weight:700;line-height:1.4}
+.logo-sub{display:block;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:1.8px;color:var(--muted);direction:ltr;text-align:right}
+.links{display:flex;align-items:center;gap:27px;font-size:12px;color:#5d5b53}
+.links a:hover{color:var(--green2)}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.lang,.menu{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:9px 13px;font-size:11px}
 .menu{display:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;font-size:12px;font-weight:600;border:1px solid transparent;transition:background .2s,color .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn-gold{background:var(--gold);color:#fffdf8}.btn-gold:hover{background:var(--ink)}
-.btn-outline{border-color:#cdbda8;color:var(--ink);background:transparent}.btn-outline:hover{background:var(--ink);color:#fffdf8}
-.eyebrow{display:flex;align-items:center;gap:12px;color:#ead7b8;font-size:10px;letter-spacing:1.5px;font-weight:600}
-.eyebrow:before{content:"";width:32px;height:1px;background:#d1b18a}
-.hero{min-height:min(780px,calc(100svh - 108px));position:relative;display:flex;align-items:center;overflow:hidden;background:#302820;color:#fffdf8}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,#241c16 0%,#241c16df 30%,#241c1660 65%,#241c1633 100%),linear-gradient(0deg,#241c1680,transparent 42%),url('https://i.postimg.cc/SJ3Rvt2C/21655392-545c-45bb-81db-e4b38b23dddc.jpg') center 42%/cover no-repeat;transform:none}
-.hero-inner{position:relative;max-width:780px;padding:100px 0 86px}
-.hero h1{font-size:clamp(44px,6.4vw,82px);line-height:1.28;font-weight:500;letter-spacing:-1.8px;margin:25px 0}
-.hero h1 em{font-style:normal;color:#dfc39c}
-.hero p{max-width:560px;color:#eee5d9;font-size:15px;line-height:2.15;margin:0;max-width:520px}
-.hero-meta{display:flex;gap:25px;flex-wrap:wrap;margin-top:45px;padding-top:20px;border-top:1px solid #ffffff38;color:#f0e4d4;font-size:11px}
-.hero-meta span{display:flex;align-items:center;gap:8px}.hero-meta b{font-weight:500;color:#e2c69f}
-.scroll-note{position:absolute;left:30px;bottom:32px;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;color:#f0e4d4;font-size:9px;letter-spacing:2px}
-.scroll-note:after{content:"";width:1px;height:44px;background:#d1b18a}
-.section{padding:100px 0}
-.package-photo{width:calc(100% + 54px);height:205px;object-fit:cover;object-position:center;display:block;margin:-31px -27px 22px;background:#e7dccb;filter:none;image-rendering:auto}
-.package.featured .package-photo{height:205px}
-@media(max-width:700px){.package-photo{width:calc(100% + 44px);height:210px;margin:-25px -22px 20px}.package.featured .package-photo{height:210px}}
-.section.light{background:var(--cream);color:var(--ink)}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:38px}
-.section-head h2{font-size:clamp(31px,4vw,49px);line-height:1.4;font-weight:500;letter-spacing:-.7px;margin:11px 0 0}
-.section-head p{max-width:390px;color:var(--muted);font-size:12px;line-height:2;margin:0}
-.kicker{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700}
-.gallery-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-auto-rows:225px;gap:12px}
-.gallery-item{position:relative;overflow:hidden;background:#ddd0bd}
-.gallery-item:first-child{grid-row:span 2}
-.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78);transition:transform .55s}
-.gallery-item:hover img{transform:scale(1.04)}
-.gallery-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#1d1711a8)}
-.gallery-item span{position:absolute;z-index:1;bottom:14px;right:18px;color:#fffdf8;font-size:12px}
-.packages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.package{padding:31px 27px 28px;display:flex;flex-direction:column;min-height:370px;background:#fffdf8;border:1px solid #ded3c3}
-.package.featured{background:var(--ink);color:#fffdf8;border-color:var(--ink)}
-.package-label{font-size:10px;letter-spacing:1.2px;color:var(--gold);font-weight:700}
-.featured .package-label{color:#d9bb92}
-.package h3{font-size:22px;font-weight:500;margin:12px 0 7px}
-.package-desc{font-size:12px;color:#796e62;min-height:43px}
-.featured .package-desc{color:#d0c2b1}
-.price{font-size:38px;font-weight:500;margin:13px 0 0;line-height:1.4;font-family:'DM Sans','IBM Plex Sans Arabic',sans-serif}
-.price small{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:11px;color:#8d8275}
-.featured .price small{color:#d0c2b1}
-.package ul{list-style:none;padding:0;margin:19px 0 25px;font-size:12px;color:#5f554b}
-.featured ul{color:#e8ded0}
-.package li{padding:8px 0;border-bottom:1px solid #a99b852f}
-.package li:before{content:"—";color:var(--gold);margin-left:9px}
-.package .btn{margin-top:auto;align-self:flex-start}
-.featured .btn-outline{border-color:#b9a286;color:#fffdf8}
-.note{font-size:10px;color:#7c7165;margin-top:16px}
-.footer{padding:52px 0 20px;background:#2c241e;color:#fffdf8}
-.footer-top{display:flex;justify-content:space-between;gap:35px;padding-bottom:32px}
-.footer-brand{max-width:330px}.footer-brand p{color:#c8b9a8;font-size:12px;line-height:2}
-.footer .logo-mark{border-color:#b99a73;color:#d7b98e}.footer .logo-sub{color:#d7b98e}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid transparent;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover{background:#1e392b}
+.btn-light{border-color:#d7cbbb;background:#fff;color:var(--green)}.btn-light:hover{background:var(--cream)}
+.hero{padding:58px 0 68px;background:linear-gradient(180deg,#faf7f1 0%,#fff 100%);overflow:hidden}
+.hero-layout{display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:48px}
+.hero-copy{padding:10px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green2);background:#e8eee7;border:1px solid #d8e2d6;border-radius:30px;padding:6px 13px;font-size:11px;font-weight:600}
+.eyebrow:before{content:"✦";color:var(--gold)}
+.hero h1{font-size:clamp(38px,5.2vw,65px);line-height:1.38;letter-spacing:-1.3px;font-weight:600;margin:20px 0 15px}
+.hero h1 em{font-style:normal;color:var(--green2)}
+.hero p{max-width:530px;color:#6d6a62;font-size:14px;line-height:2.15;margin:0}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;color:#666258;font-size:11px}
+.hero-points span{display:flex;align-items:center;gap:7px}.hero-points b{color:var(--green);font-size:14px}
+.hero-visual{position:relative;min-width:0}
+.hero-photo-frame{position:relative;background:#e9dece;border-radius:28px 28px 90px 28px;overflow:hidden;min-height:480px;box-shadow:var(--shadow)}
+.hero-photo{width:100%;height:480px;display:block;object-fit:cover;object-position:center 35%}
+.photo-label{position:absolute;right:18px;bottom:18px;left:18px;background:#fffdf7ed;backdrop-filter:blur(10px);border:1px solid #ffffffa8;border-radius:15px;padding:14px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.photo-label strong{font-size:13px}.photo-label span{font-size:10px;color:var(--muted)}
+.float-note{position:absolute;top:28px;left:-22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);padding:13px 17px;border-radius:14px;font-size:11px;color:var(--green);font-weight:600}
+.section{padding:82px 0}
+.section-soft{background:var(--cream)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}
+.kicker{font-size:10px;letter-spacing:1.6px;color:var(--green2);font-weight:700}
+.section-head h2{font-size:clamp(29px,4vw,43px);line-height:1.4;font-weight:600;margin:8px 0 0;letter-spacing:-.5px}
+.section-head p{max-width:420px;color:var(--muted);font-size:12px;line-height:2;margin:0}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:32px}
+.benefit{border:1px solid var(--line);background:#fff;border-radius:16px;padding:23px;display:flex;gap:14px;align-items:flex-start}
+.benefit-icon{flex:0 0 43px;height:43px;border-radius:13px;background:#edf1e9;color:var(--green);display:grid;place-items:center;font-size:20px}
+.benefit h3{font-size:14px;margin:0 0 4px}.benefit p{font-size:11px;line-height:1.9;color:var(--muted);margin:0}
+.packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.package{min-width:0;overflow:hidden;background:#fff;border:1px solid #e7e0d6;border-radius:18px;box-shadow:0 8px 28px #2d281b08;display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s}
+.package:hover{transform:translateY(-5px);box-shadow:0 18px 40px #2d281b12}
+.package-media{height:255px;background:#e9dfd0;overflow:hidden;position:relative}
+.package-photo{width:100%;height:100%;display:block;object-fit:cover;object-position:center;background:#e9dfd0}
+.package-badge{position:absolute;top:13px;right:13px;background:#fffdf5f2;color:var(--green);padding:6px 11px;border-radius:8px;font-size:10px;font-weight:700;border:1px solid #ffffffa8}
+.package-content{padding:22px 22px 21px;display:flex;flex-direction:column;flex:1}
+.package-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.package h3{font-size:19px;line-height:1.5;font-weight:600;margin:0}
+.package-desc{font-size:11px;line-height:1.9;color:var(--muted);margin:8px 0 14px;min-height:42px}
+.price-row{display:flex;align-items:baseline;gap:6px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price{font-family:'DM Sans','IBM Plex Sans Arabic',sans-serif;font-size:30px;line-height:1.3;font-weight:700;color:var(--green)}
+.price small{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:10px;font-weight:500;color:var(--muted)}
+.package ul{list-style:none;padding:0;margin:13px 0 20px;font-size:11px;color:#5f5c54}
+.package li{display:flex;align-items:flex-start;gap:8px;padding:5px 0}
+.package li:before{content:"✓";color:var(--green2);font-weight:700}
+.package .btn{width:100%;margin-top:auto}
+.package.featured{border-color:#9caf9b;box-shadow:0 14px 35px #294c3b12}
+.package.featured .package-badge{background:var(--green);color:#fff}
+.package.featured .price{color:var(--green2)}
+.note{font-size:10px;color:var(--muted);margin-top:17px}
+.memories{padding:56px 0}
+.memories-card{background:var(--green);color:#fff;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;min-height:270px}
+.memories-copy{padding:38px 42px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.memories .kicker{color:#d9c39e}
+.memories h2{font-size:clamp(28px,4vw,42px);line-height:1.4;margin:9px 0 8px}
+.memories p{color:#e0e7de;font-size:12px;line-height:2;max-width:480px;margin:0 0 20px}
+.memories .btn{background:#fff;color:var(--green)}
+.memories-photo{min-height:270px;background:#d8c7ae}
+.memories-photo img{width:100%;height:100%;min-height:270px;display:block;object-fit:cover;object-position:center}
+.footer{padding:45px 0 20px;background:#f5f0e8;border-top:1px solid var(--line)}
+.footer-top{display:flex;justify-content:space-between;gap:35px;padding-bottom:28px}
+.footer-brand{max-width:360px}.footer-brand p{color:var(--muted);font-size:11px;line-height:2}
 .footer-links{display:flex;gap:52px}
-.footer-links h4{font-size:11px;color:#d7b98e;font-weight:600;margin:0 0 13px}
-.footer-links a{display:block;color:#d8cbbb;font-size:11px;margin:8px 0}
-.footer-bottom{border-top:1px solid #ffffff25;padding-top:16px;display:flex;justify-content:space-between;gap:18px;color:#a99a89;font-size:10px}
+.footer-links h4{font-size:11px;color:var(--green);font-weight:700;margin:0 0 11px}
+.footer-links a{display:block;color:#6e6a61;font-size:11px;margin:8px 0}
+.footer-bottom{border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;gap:18px;color:#91897e;font-size:10px}
 body.en{font-family:'DM Sans','IBM Plex Sans Arabic',Arial,sans-serif}
 body.en .logo-sub{text-align:left}
-body.en .hero-bg{background:linear-gradient(270deg,#241c16 0%,#241c16df 30%,#241c1660 65%,#241c1633 100%),linear-gradient(0deg,#241c1680,transparent 42%),url('https://i.postimg.cc/SJ3Rvt2C/21655392-545c-45bb-81db-e4b38b23dddc.jpg') center 42%/cover no-repeat}
-body.en .hero-meta span{direction:ltr}
-body.en .gallery-item span{text-align:left}
-body.en .package li:before{margin-left:0;margin-right:9px}
-@media(max-width:900px){.links{gap:16px}.section{padding:78px 0}.gallery-grid{grid-template-rows:190px 190px}.hero{min-height:640px}}
+body.en .package-badge{right:auto;left:13px}
+body.en .memories-copy{align-items:flex-start}
+@media(max-width:900px){.links{gap:14px}.hero-layout{gap:28px}.hero-photo-frame,.hero-photo{height:420px;min-height:420px}.package-media{height:220px}.package-content{padding:18px}.benefit{padding:18px}}
 @media(max-width:700px){
  .wrap{width:calc(100% - 32px)}.announcement{font-size:10px}
- .nav{min-height:70px;gap:10px}.logo-mark{width:37px;height:37px}.logo-title{font-size:13px}.logo-sub{font-size:8px}
- .links{display:none;position:absolute;top:70px;left:0;right:0;padding:12px 22px 20px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+ .nav{min-height:70px;gap:8px}.logo-mark{width:37px;height:37px;border-radius:12px}.logo-title{font-size:13px}.logo-sub{font-size:8px;letter-spacing:1.3px}
+ .links{display:none;position:absolute;top:70px;left:0;right:0;padding:12px 22px 18px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
  .links.show{display:flex}.links a{padding:10px 0;font-size:13px}.menu{display:block;padding:8px 11px}.nav-actions{gap:6px}
- .hero{min-height:calc(90svh - 65px);align-items:end}.hero-bg{background:linear-gradient(0deg,#241c16 0%,#241c16e8 28%,#241c1640 100%),url('https://i.postimg.cc/SJ3Rvt2C/21655392-545c-45bb-81db-e4b38b23dddc.jpg') 56% center/cover no-repeat}
- .hero-inner{padding:110px 0 45px}.hero h1{font-size:clamp(40px,11vw,52px);letter-spacing:-.8px;margin:18px 0}.hero p{font-size:13px}.hero-meta{gap:12px;margin-top:26px;font-size:10px}.scroll-note{display:none}
- .section{padding:60px 0}.section-head{display:block;margin-bottom:26px}.section-head p{margin-top:12px}
- .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:175px;gap:8px}.gallery-item:first-child{grid-row:span 2}.gallery-item:last-child{grid-column:span 2}
- .packages{grid-template-columns:1fr;gap:12px}.package{min-height:0;padding:25px 22px}.package-desc{min-height:0}.package ul{margin:15px 0 20px}
- .footer-top{display:block}.footer-links{margin-top:25px;gap:35px;flex-wrap:wrap}.footer-bottom{flex-direction:column;gap:5px}
+ .hero{padding:32px 0 44px}.hero-layout{grid-template-columns:1fr;gap:25px}.hero-copy{padding:0}.hero h1{font-size:clamp(36px,10vw,48px);letter-spacing:-.6px;margin:16px 0 12px}.hero p{font-size:13px}.hero-actions{margin-top:20px}.hero-points{gap:12px;margin-top:20px;font-size:10px}
+ .hero-photo-frame{min-height:340px;height:340px;border-radius:22px 22px 60px 22px}.hero-photo{height:340px;min-height:340px}.float-note{top:14px;left:10px;padding:10px 12px}
+ .section{padding:58px 0}.section-head{display:block;margin-bottom:24px}.section-head p{margin-top:12px}.section-head h2{font-size:31px}
+ .benefits{grid-template-columns:1fr;gap:10px;margin-top:24px}.benefit{padding:17px}
+ .packages{grid-template-columns:1fr;gap:16px}.package-media{height:270px}.package-content{padding:20px}.package h3{font-size:20px}.package-desc{min-height:0}
+ .memories{padding:28px 0 48px}.memories-card{grid-template-columns:1fr;border-radius:18px}.memories-copy{padding:27px 22px}.memories-photo{min-height:210px;height:210px;order:-1}.memories-photo img{min-height:210px;height:210px}
+ .footer-top{display:block}.footer-links{margin-top:24px;gap:35px;flex-wrap:wrap}.footer-bottom{flex-direction:column;gap:5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="announcement" data-ar="تجربة تفاعلية مع الطيور الأليفة — في قلب الرياض" data-en="An intimate encounter with friendly birds — in Riyadh">تجربة تفاعلية مع الطيور الأليفة — في قلب الرياض</div>
+<div class="announcement" data-ar="أهلًا بك في حديقة طيور الريان · حي العارض، الرياض" data-en="Welcome to AlRayan Bird Garden · Al Arid, Riyadh">أهلًا بك في حديقة طيور الريان · حي العارض، الرياض</div>
 <header class="header"><div class="wrap nav">
 <a class="logo" href="#home" aria-label="حديقة طيور الريان"><span class="logo-mark">✦</span><span class="logo-title" data-ar="حديقة طيور الريان" data-en="AlRayan Bird Garden">حديقة طيور الريان<span class="logo-sub">ALRAYAN BIRD GARDEN</span></span></a>
-<nav class="links" id="navLinks"><a href="#packages" data-ar="الباقات والأسعار" data-en="Packages & pricing">الباقات والأسعار</a></nav>
-<div class="nav-actions"><button class="lang" id="langToggle" type="button">EN</button><button class="menu" id="menuToggle" aria-label="فتح القائمة">☰</button></div>
+<nav class="links" id="navLinks"><a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a><a href="#about" data-ar="عن الحديقة" data-en="About">عن الحديقة</a><a href="#packages" data-ar="الباقات" data-en="Packages">الباقات</a><a href="#memories" data-ar="صور الزوار" data-en="Visitor memories">صور الزوار</a></nav>
+<div class="nav-actions"><a class="btn btn-green" href="#packages" data-ar="اكتشف الباقات" data-en="Explore packages">اكتشف الباقات</a><button class="lang" id="langToggle" type="button">EN</button><button class="menu" id="menuToggle" aria-label="فتح القائمة">☰</button></div>
 </div></header>
 <main>
-<section class="hero" id="home"><div class="hero-bg" aria-hidden="true"></div><div class="wrap"><div class="hero-inner">
-<div class="eyebrow" data-ar="ملاذ من الطبيعة في الرياض" data-en="A natural sanctuary in Riyadh">ملاذ من الطبيعة في الرياض</div>
-<h1 data-ar="اقترب من الطبيعة،<br><em>وعِش اللحظة.</em>" data-en="Come closer to nature.<br><em>Stay for the moment.</em>">اقترب من الطبيعة،<br><em>وعِش اللحظة.</em></h1>
-<p data-ar="اكتشف تجربة مختلفة تجمع هدوء الطبيعة ومتعة التفاعل مع الطيور الأليفة. مساحة للفضول، ولحظات جميلة تصنعها مع العائلة والأصدقاء." data-en="Discover a different kind of escape: the calm of nature and the joy of meeting friendly birds up close. A place for curiosity, and meaningful moments with family and friends.">اكتشف تجربة مختلفة تجمع هدوء الطبيعة ومتعة التفاعل مع الطيور الأليفة. مساحة للفضول، ولحظات جميلة تصنعها مع العائلة والأصدقاء.</p>
-
-<div class="hero-meta"><span>✦ <b data-ar="تجربة تفاعلية" data-en="Interactive moments">تجربة تفاعلية</b></span><span>✦ <b data-ar="مناسبة للعائلة" data-en="Family friendly">مناسبة للعائلة</b></span><span>✦ <b data-ar="حي العارض، الرياض" data-en="Al Arid, Riyadh">حي العارض، الرياض</b></span></div>
-</div></div><div class="scroll-note" data-ar="اكتشف المزيد" data-en="DISCOVER MORE">اكتشف المزيد</div></section>
-
-<section class="section light" id="packages" style="padding-top:5px"><div class="wrap"><div class="section-head"><div><div class="kicker" data-ar="اختر زيارتك" data-en="CHOOSE YOUR VISIT">اختر زيارتك</div><h2 data-ar="تجربة تناسب خطّتك" data-en="A visit that fits your plans">تجربة تناسب خطّتك</h2></div><p data-ar="أسعار إرشادية حسب قواعد التسعير المتاحة. يتم تأكيد السعر النهائي والتوفر قبل تثبيت الحجز." data-en="Indicative pricing based on currently available pricing rules. Final price and availability must be confirmed before booking.">أسعار إرشادية حسب قواعد التسعير المتاحة. يتم تأكيد السعر النهائي والتوفر قبل تثبيت الحجز.</p></div>
-<div class="packages">
-<article class="package"><img class="package-photo" src="https://i.postimg.cc/TpF14HL9/IMG-0796.jpg" alt="إطعام الطيور الأليفة"><div class="package-label" data-ar="للتجربة الأولى" data-en="THE FIRST ENCOUNTER">للتجربة الأولى</div><h3 data-ar="زيارة فردية" data-en="Individual Visit">زيارة فردية</h3><div class="package-desc" data-ar="خيار مرن لاكتشاف الحديقة." data-en="A flexible way to discover the garden.">خيار مرن لاكتشاف الحديقة.</div><div class="price">30 <small data-ar="ر.س / للشخص" data-en="SAR / person">ر.س / للشخص</small></div><ul><li data-ar="دخول الحديقة" data-en="Garden entry">دخول الحديقة</li><li data-ar="تجربة تفاعلية مع الطيور الأليفة" data-en="An interactive bird experience">تجربة تفاعلية مع الطيور الأليفة</li><li data-ar="مناسبة للزيارات الفردية" data-en="Ideal for solo visits">مناسبة للزيارات الفردية</li></ul><a class="btn btn-outline" style="color:#18231a;border-color:#9da18f" href="booking.html?package=individual" data-ar="اختر هذه الزيارة ↗" data-en="Choose this visit ↗">اختر هذه الزيارة ↗</a></article>
-<article class="package featured"><img class="package-photo" src="https://i.postimg.cc/4mqySF7t/31e4cc95-209d-49df-9d41-fbb98be83673.jpg" alt="التفاعل مع الطيور الأليفة"><div class="package-label" data-ar="أيام الأسبوع" data-en="WEEKDAY">أيام الأسبوع</div><h3 data-ar="باقة الأصدقاء والعائلة" data-en="Friends & Family">باقة الأصدقاء والعائلة</h3><div class="package-desc" data-ar="وقت أجمل مع من تحب." data-en="A better moment with your favorite people.">وقت أجمل مع من تحب.</div><div class="price">150 <small data-ar="ر.س / حتى 5 أشخاص" data-en="SAR / up to 5 people">ر.س / حتى 5 أشخاص</small></div><ul><li data-ar="حتى 5 أشخاص" data-en="Up to 5 people">حتى 5 أشخاص</li><li data-ar="30 ر.س لكل شخص إضافي" data-en="SAR 30 per additional person">30 ر.س لكل شخص إضافي</li><li data-ar="الحجز يخضع لتأكيد التوفر" data-en="Subject to availability confirmation">الحجز يخضع لتأكيد التوفر</li></ul><a class="btn btn-gold" href="booking.html?package=weekday" data-ar="اختر هذه الباقة ↗" data-en="Choose this package ↗">اختر هذه الباقة ↗</a></article>
-<article class="package"><img class="package-photo" src="https://i.postimg.cc/jLm2Fkw7/5fcd79ca-d808-476d-afc9-00110bc4bd77.jpg" alt="طيور الحديقة"><div class="package-label" data-ar="نهاية الأسبوع" data-en="WEEKEND">نهاية الأسبوع</div><h3 data-ar="باقة نهاية الأسبوع" data-en="Weekend Escape">باقة نهاية الأسبوع</h3><div class="package-desc" data-ar="اجعل نهاية الأسبوع ذكرى مختلفة." data-en="Make the weekend feel a little different.">اجعل نهاية الأسبوع ذكرى مختلفة.</div><div class="price">200 <small data-ar="ر.س / حتى 5 أشخاص" data-en="SAR / up to 5 people">ر.س / حتى 5 أشخاص</small></div><ul><li data-ar="حتى 5 أشخاص" data-en="Up to 5 people">حتى 5 أشخاص</li><li data-ar="30 ر.س لكل شخص إضافي" data-en="SAR 30 per additional person">30 ر.س لكل شخص إضافي</li><li data-ar="المواعيد تحتاج إلى تأكيد" data-en="Visit time requires confirmation">المواعيد تحتاج إلى تأكيد</li></ul><a class="btn btn-outline" style="color:#18231a;border-color:#9da18f" href="booking.html?package=weekend" data-ar="اختر هذه الباقة ↗" data-en="Choose this package ↗">اختر هذه الباقة ↗</a></article>
-</div><p class="note" data-ar="* الأسعار المعروضة للمعاينة وليست تأكيدًا لحجز أو دفع. قد تختلف الشروط حسب التاريخ والباقة." data-en="* Prices shown for preview only; they do not confirm a booking or payment. Terms may vary by date and package.">* الأسعار المعروضة للمعاينة وليست تأكيدًا لحجز أو دفع. قد تختلف الشروط حسب التاريخ والباقة.</p>
+<section class="hero" id="home"><div class="wrap hero-layout">
+<div class="hero-copy">
+<div class="eyebrow" data-ar="تجربة طبيعية قريبة منك" data-en="A natural experience close to you">تجربة طبيعية قريبة منك</div>
+<h1 data-ar="لحظات مختلفة،<br><em>مع الطيور الأليفة.</em>" data-en="A different kind of moment,<br><em>with friendly birds.</em>">لحظات مختلفة،<br><em>مع الطيور الأليفة.</em></h1>
+<p data-ar="اكتشف مساحة تجمع الطبيعة والهدوء ومتعة التفاعل مع الطيور الأليفة. تجربة تستمتع بها مع العائلة والأصدقاء، وتصنع منها ذكريات جميلة." data-en="Discover a place where nature, calm, and friendly bird encounters come together. Enjoy a special visit with family and friends, and make memories worth keeping.">اكتشف مساحة تجمع الطبيعة والهدوء ومتعة التفاعل مع الطيور الأليفة. تجربة تستمتع بها مع العائلة والأصدقاء، وتصنع منها ذكريات جميلة.</p>
+<div class="hero-actions"><a class="btn btn-green" href="#packages" data-ar="شاهد الباقات والأسعار ←" data-en="View packages and prices →">شاهد الباقات والأسعار ←</a><a class="btn btn-light" href="#about" data-ar="اكتشف الحديقة" data-en="Discover the garden">اكتشف الحديقة</a></div>
+<div class="hero-points"><span><b>✦</b><span data-ar="تفاعل مع الطيور الأليفة" data-en="Friendly bird encounters">تفاعل مع الطيور الأليفة</span></span><span><b>✦</b><span data-ar="تجربة مناسبة للعائلة" data-en="Family-friendly experience">تجربة مناسبة للعائلة</span></span></div>
+</div>
+<div class="hero-visual"><div class="hero-photo-frame"><img class="hero-photo" src="https://i.postimg.cc/SJ3Rvt2C/21655392-545c-45bb-81db-e4b38b23dddc.jpg" alt="صورة حقيقية من حديقة طيور الريان"><div class="photo-label"><div><strong data-ar="أهلًا بك في عالم الطيور" data-en="Welcome to the world of birds">أهلًا بك في عالم الطيور</strong><br><span data-ar="حديقة طيور الريان · الرياض" data-en="AlRayan Bird Garden · Riyadh">حديقة طيور الريان · الرياض</span></div><span>✦</span></div></div><div class="float-note" data-ar="ذكريات تستحق المشاركة" data-en="Memories worth sharing">ذكريات تستحق المشاركة</div></div>
 </div></section>
+<section class="section" id="about"><div class="wrap"><div class="section-head"><div><div class="kicker" data-ar="تجربة أقرب للطبيعة" data-en="CLOSER TO NATURE">تجربة أقرب للطبيعة</div><h2 data-ar="مو مجرد زيارة،<br>لحظة تعيشها." data-en="More than a visit,<br>a moment to remember.">مو مجرد زيارة،<br>لحظة تعيشها.</h2></div><p data-ar="نبي كل زائر يعيش تجربة مريحة وممتعة، ويتعرف على الطيور الأليفة عن قرب في أجواء مناسبة للأفراد والعائلات." data-en="We want every visitor to enjoy a relaxed, memorable experience and meet friendly birds up close in a welcoming setting for individuals and families.">نبي كل زائر يعيش تجربة مريحة وممتعة، ويتعرف على الطيور الأليفة عن قرب في أجواء مناسبة للأفراد والعائلات.</p></div>
+<div class="benefits">
+<div class="benefit"><div class="benefit-icon">✦</div><div><h3 data-ar="تفاعل عن قرب" data-en="Up-close encounters">تفاعل عن قرب</h3><p data-ar="عش تجربة التفاعل مع الطيور الأليفة بطريقة ممتعة." data-en="Enjoy an engaging experience with friendly birds.">عش تجربة التفاعل مع الطيور الأليفة بطريقة ممتعة.</p></div></div>
+<div class="benefit"><div class="benefit-icon">⌂</div><div><h3 data-ar="وقت للعائلة والأصدقاء" data-en="Time with family and friends">وقت للعائلة والأصدقاء</h3><p data-ar="خطط لزيارة خفيفة ومختلفة مع الأشخاص اللي تحبهم." data-en="Plan a relaxed and different outing with the people you love.">خطط لزيارة خفيفة ومختلفة مع الأشخاص اللي تحبهم.</p></div></div>
+<div class="benefit"><div class="benefit-icon">♡</div><div><h3 data-ar="ذكريات تبقى" data-en="Memories that stay">ذكريات تبقى</h3><p data-ar="لحظات جميلة تستحق توثيقها ومشاركتها." data-en="Beautiful moments worth capturing and sharing.">لحظات جميلة تستحق توثيقها ومشاركتها.</p></div></div>
+</div></div></section>
+<section class="section section-soft" id="packages"><div class="wrap"><div class="section-head"><div><div class="kicker" data-ar="اختر تجربتك" data-en="CHOOSE YOUR EXPERIENCE">اختر تجربتك</div><h2 data-ar="الباقات والزيارات" data-en="Packages & visits">الباقات والزيارات</h2></div><p data-ar="تعرّف على خيارات الزيارة واختر الباقة الأنسب لك. الأسعار والتفاصيل الظاهرة هنا بيانات تصميم أولية، ويمكن تجهيزها لاحقًا لتدار من لوحة الإدارة." data-en="Explore the visit options and choose the package that suits you. Prices and details shown here are design placeholders and can later be managed through an admin dashboard.">تعرّف على خيارات الزيارة واختر الباقة الأنسب لك. الأسعار والتفاصيل الظاهرة هنا بيانات تصميم أولية، ويمكن تجهيزها لاحقًا لتدار من لوحة الإدارة.</p></div>
+<div class="packages">
+<article class="package"><div class="package-media"><img class="package-photo" src="https://i.postimg.cc/TpF14HL9/IMG-0796.jpg" alt="إطعام الطيور الأليفة"><span class="package-badge" data-ar="زيارة فردية" data-en="INDIVIDUAL VISIT">زيارة فردية</span></div><div class="package-content"><div class="package-title-row"><h3 data-ar="زيارة فردية" data-en="Individual visit">زيارة فردية</h3></div><p class="package-desc" data-ar="خيار مرن لاكتشاف الحديقة والتفاعل مع الطيور الأليفة." data-en="A flexible way to explore the garden and meet friendly birds.">خيار مرن لاكتشاف الحديقة والتفاعل مع الطيور الأليفة.</p><div class="price-row"><span class="price">30</span><small data-ar="ر.س للشخص" data-en="SAR per person">ر.س للشخص</small></div><ul><li data-ar="دخول الحديقة" data-en="Garden entry">دخول الحديقة</li><li data-ar="تجربة تفاعلية مع الطيور" data-en="Interactive bird experience">تجربة تفاعلية مع الطيور</li><li data-ar="مناسبة للزيارة الفردية" data-en="Ideal for individual visits">مناسبة للزيارة الفردية</li></ul><a class="btn btn-light" href="booking.html?package=individual" data-ar="عرض تفاصيل الباقة ←" data-en="View package details →">عرض تفاصيل الباقة ←</a></div></article>
+<article class="package featured"><div class="package-media"><img class="package-photo" src="https://i.postimg.cc/4mqySF7t/31e4cc95-209d-49df-9d41-fbb98be83673.jpg" alt="التفاعل مع الطيور الأليفة"><span class="package-badge" data-ar="الأكثر اختيارًا" data-en="POPULAR CHOICE">الأكثر اختيارًا</span></div><div class="package-content"><div class="package-title-row"><h3 data-ar="باقة الأصدقاء والعائلة" data-en="Friends & family">باقة الأصدقاء والعائلة</h3></div><p class="package-desc" data-ar="وقت أجمل مع من تحب في زيارة واحدة." data-en="A better moment with your favorite people in one visit.">وقت أجمل مع من تحب في زيارة واحدة.</p><div class="price-row"><span class="price">150</span><small data-ar="ر.س حتى 5 أشخاص · أيام الأسبوع" data-en="SAR up to 5 people · weekdays">ر.س حتى 5 أشخاص · أيام الأسبوع</small></div><ul><li data-ar="حتى 5 أشخاص" data-en="Up to 5 people">حتى 5 أشخاص</li><li data-ar="30 ر.س لكل شخص إضافي" data-en="SAR 30 per additional person">30 ر.س لكل شخص إضافي</li><li data-ar="تأكيد الموعد قبل الزيارة" data-en="Confirm visit time in advance">تأكيد الموعد قبل الزيارة</li></ul><a class="btn btn-green" href="booking.html?package=weekday" data-ar="عرض تفاصيل الباقة ←" data-en="View package details →">عرض تفاصيل الباقة ←</a></div></article>
+<article class="package"><div class="package-media"><img class="package-photo" src="https://i.postimg.cc/jLm2Fkw7/5fcd79ca-d808-476d-afc9-00110bc4bd77.jpg" alt="طيور الحديقة"><span class="package-badge" data-ar="نهاية الأسبوع" data-en="WEEKEND">نهاية الأسبوع</span></div><div class="package-content"><div class="package-title-row"><h3 data-ar="باقة نهاية الأسبوع" data-en="Weekend package">باقة نهاية الأسبوع</h3></div><p class="package-desc" data-ar="خلّ نهاية الأسبوع فرصة لتجربة مختلفة وصناعة ذكرى." data-en="Make the weekend a chance for a different experience and a new memory.">خلّ نهاية الأسبوع فرصة لتجربة مختلفة وصناعة ذكرى.</p><div class="price-row"><span class="price">200</span><small data-ar="ر.س حتى 5 أشخاص" data-en="SAR up to 5 people">ر.س حتى 5 أشخاص</small></div><ul><li data-ar="حتى 5 أشخاص" data-en="Up to 5 people">حتى 5 أشخاص</li><li data-ar="30 ر.س لكل شخص إضافي" data-en="SAR 30 per additional person">30 ر.س لكل شخص إضافي</li><li data-ar="المواعيد حسب التوفر" data-en="Subject to availability">المواعيد حسب التوفر</li></ul><a class="btn btn-light" href="booking.html?package=weekend" data-ar="عرض تفاصيل الباقة ←" data-en="View package details →">عرض تفاصيل الباقة ←</a></div></article>
+</div><p class="note" data-ar="ملاحظة: الأسعار والتفاصيل المعروضة للتصميم فقط، ويمكن تغييرها لاحقًا من لوحة الإدارة بعد تجهيزها. لم يتم تعديل نظام الحجز أو ربط الأسعار بلوحة الإدارة في هذه المرحلة." data-en="Note: Prices and details are shown for design purposes only and can be managed later once the admin dashboard is built. Booking logic and admin pricing have not been changed in this stage.">ملاحظة: الأسعار والتفاصيل المعروضة للتصميم فقط، ويمكن تغييرها لاحقًا من لوحة الإدارة بعد تجهيزها. لم يتم تعديل نظام الحجز أو ربط الأسعار بلوحة الإدارة في هذه المرحلة.</p>
+</div></section>
+<section class="memories" id="memories"><div class="wrap"><div class="memories-card"><div class="memories-copy"><div class="kicker" data-ar="ذكريات زوارنا" data-en="VISITOR MEMORIES">ذكريات زوارنا</div><h2 data-ar="أضف ذكراك." data-en="Add your memory.">أضف ذكراك.</h2><p data-ar="كل زيارة لها حكاية. قريبًا، مساحة تجمع اللحظات الجميلة التي يشاركها زوار حديقة طيور الريان." data-en="Every visit has a story. A space for visitors to share their favorite AlRayan Bird Garden moments is coming soon.">كل زيارة لها حكاية. قريبًا، مساحة تجمع اللحظات الجميلة التي يشاركها زوار حديقة طيور الريان.</p><a class="btn" href="#memories" aria-label="صفحة صور الزوار" data-ar="صور الزوار — قريبًا" data-en="Visitor photos — coming soon">صور الزوار — قريبًا</a></div><div class="memories-photo"><img src="https://i.postimg.cc/bsWrBFD1/22a2ee78-cd2b-4221-9d4d-3be7e2b859a7.jpg" alt="لحظة من حديقة طيور الريان"></div></div></div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="logo" href="#home"><span class="logo-mark">✦</span><span class="logo-title" data-ar="حديقة طيور الريان" data-en="AlRayan Bird Garden">حديقة طيور الريان<span class="logo-sub">ALRAYAN BIRD GARDEN</span></span></a><p data-ar="تجربة أقرب إلى الطبيعة، ولحظات تفاعلية مع الطيور الأليفة في الرياض." data-en="A closer connection to nature, with memorable encounters with friendly birds in Riyadh.">تجربة أقرب إلى الطبيعة، ولحظات تفاعلية مع الطيور الأليفة في الرياض.</p></div><div class="footer-links"><div><h4 data-ar="استكشف" data-en="EXPLORE">استكشف</h4><a href="#packages" data-ar="الباقات والأسعار" data-en="Packages & pricing">الباقات والأسعار</a></div><div><h4 data-ar="الحجز" data-en="BOOKING">الحجز</h4><a href="booking.html" data-ar="احجز زيارتك" data-en="Book a visit">احجز زيارتك</a></div></div></div></div><div class="footer-bottom"><span data-ar="© حديقة طيور الريان — معاينة تصميم غير نهائية" data-en="© AlRayan Bird Garden — non-final design preview">© حديقة طيور الريان — معاينة تصميم غير نهائية</span><span data-ar="الصور والمعلومات قيد المراجعة قبل الإطلاق" data-en="Images and details subject to review before launch">الصور والمعلومات قيد المراجعة قبل الإطلاق</span></div></div></footer>
-<div class="toast" id="toast" role="status"></div>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand"><a class="logo" href="#home"><span class="logo-mark">✦</span><span class="logo-title" data-ar="حديقة طيور الريان" data-en="AlRayan Bird Garden">حديقة طيور الريان<span class="logo-sub">ALRAYAN BIRD GARDEN</span></span></a><p data-ar="تجربة أقرب إلى الطبيعة، ولحظات تفاعلية مع الطيور الأليفة في الرياض." data-en="A closer connection to nature, with memorable encounters with friendly birds in Riyadh.">تجربة أقرب إلى الطبيعة، ولحظات تفاعلية مع الطيور الأليفة في الرياض.</p></div><div class="footer-links"><div><h4 data-ar="استكشف" data-en="EXPLORE">استكشف</h4><a href="#about" data-ar="عن الحديقة" data-en="About the garden">عن الحديقة</a><a href="#packages" data-ar="الباقات والأسعار" data-en="Packages & pricing">الباقات والأسعار</a><a href="#memories" data-ar="أضف ذكراك" data-en="Add your memory">أضف ذكراك</a></div><div><h4 data-ar="الزيارة" data-en="VISIT">الزيارة</h4><a href="booking.html" data-ar="معاينة صفحة الحجز" data-en="Booking page preview">معاينة صفحة الحجز</a></div></div></div><div class="footer-bottom"><span data-ar="© حديقة طيور الريان — معاينة تصميم" data-en="© AlRayan Bird Garden — design preview">© حديقة طيور الريان — معاينة تصميم</span><span data-ar="التصميم قيد المراجعة قبل الإطلاق" data-en="Design preview — under review">التصميم قيد المراجعة قبل الإطلاق</span></div></div></footer>
 <script>
 (function(){
- const body=document.body, langButton=document.getElementById('langToggle'), nav=document.getElementById('navLinks');
+ const body=document.body,langButton=document.getElementById('langToggle'),nav=document.getElementById('navLinks');
  let lang='ar';
  function setLanguage(next){
-   lang=next;const english=lang==='en';body.classList.toggle('en',english);body.dir=english?'ltr':'rtl';body.lang=lang;
-   document.querySelectorAll('[data-ar][data-en]').forEach(el=>{const value=el.dataset[lang];if(value!==undefined)el.innerHTML=value;});
-   document.querySelectorAll('[data-placeholder-ar][data-placeholder-en]').forEach(el=>el.placeholder=el.dataset['placeholder'+(english?'En':'Ar')]);
-   langButton.textContent=english?'عربي':'EN';
-   document.getElementById('menuToggle').setAttribute('aria-label',english?'Open menu':'فتح القائمة');
-   document.title=english?'Preview | AlRayan Bird Garden':'معاينة التصميم | حديقة طيور الريان';
+  lang=next;const english=lang==='en';body.classList.toggle('en',english);body.dir=english?'ltr':'rtl';body.lang=lang;
+  document.querySelectorAll('[data-ar][data-en]').forEach(el=>{const value=el.dataset[lang];if(value!==undefined)el.innerHTML=value;});
+  langButton.textContent=english?'عربي':'EN';
+  document.getElementById('menuToggle').setAttribute('aria-label',english?'Open menu':'فتح القائمة');
+  document.title=english?'Design preview | AlRayan Bird Garden':'معاينة التصميم | حديقة طيور الريان';
  }
  langButton.addEventListener('click',()=>setLanguage(lang==='ar'?'en':'ar'));
  document.getElementById('menuToggle').addEventListener('click',()=>nav.classList.toggle('show'));
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('show')));
- document.querySelectorAll('.faq-question').forEach(button=>button.addEventListener('click',()=>{const item=button.closest('.faq-item');item.classList.toggle('open');button.querySelector('i').textContent=item.classList.contains('open')?'−':'＋';}));
- const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);document.getElementById('visitDate').min=localDate;
- document.getElementById('previewForm').addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('formMessage');msg.style.display='block';msg.textContent=lang==='ar'?'هذه معاينة فقط — لم يتم إرسال طلبك أو حفظ بياناتك. سيتم تفعيل الحجز بعد مراجعة الربط مع النظام القديم.':'Preview only — your request was not sent and your details were not saved. Booking will be enabled after the integration with the existing system is reviewed.';msg.scrollIntoView({behavior:'smooth',block:'nearest'});});
 })();
 </script>
 </body></html>
